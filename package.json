@@ -1,0 +1,16 @@
+{
+  "name": "cf_ai_memory_coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260403.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.11.1"
+  }
+}

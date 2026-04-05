@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CF AI Memory Coach</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <p class="eyebrow">Cloudflare AI Assignment</p>
+        <div class="hero-grid">
+          <div>
+            <h1>Memory Coach</h1>
+            <p class="lede">
+              A Cloudflare-native AI coach with chat input, Durable Object memory, and a Workflow that extracts durable context after a conversation starts taking shape.
+            </p>
+          </div>
+          <div class="hero-card">
+            <p class="hero-label">Stack</p>
+            <ul>
+              <li>Workers AI with Llama 3.3</li>
+              <li>Durable Object session state</li>
+              <li>Cloudflare Workflows</li>
+              <li>Static Pages-style frontend</li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel chat-panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Conversation</p>
+              <h2>Chat with the coach</h2>
+            </div>
+            <div class="session-meta">
+              <span id="session-pill" class="pill">Session booting</span>
+            </div>
+          </div>
+
+          <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              maxlength="2000"
+              placeholder="Tell the coach what you’re working on, what matters, and what constraints you have."
+            ></textarea>
+            <div class="composer-actions">
+              <button id="voice-button" type="button" class="ghost">Voice input</button>
+              <button id="send-button" type="submit">Send</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-head compact">
+              <div>
+                <p class="panel-kicker">Memory</p>
+                <h2>Durable summary</h2>
+              </div>
+              <button id="refresh-memory" class="ghost" type="button">Refresh memory</button>
+            </div>
+            <div id="memory-card" class="memory-card">
+              <p class="muted">No summary has been generated yet.</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head compact">
+              <div>
+                <p class="panel-kicker">Workflow</p>
+                <h2>Status</h2>
+              </div>
+            </div>
+            <div id="workflow-card" class="workflow-card">
+              <p class="muted">No workflow activity yet.</p>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
